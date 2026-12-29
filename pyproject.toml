@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "skill-payback"
 description = "See where your Claude Code money goes, and test whether a skill really saves any of it"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Yash Patil" }]
 dynamic = ["version"]
@@ -26,7 +26,7 @@ version = { attr = "payback.__version__" }
 
 [tool.ruff]
 line-length = 115
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

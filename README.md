@@ -29,7 +29,7 @@ Or add it to Claude Code as a plugin:
 | `/payback:test <path>` | Tests whether a skill, plugin or CLAUDE.md saves money without hurting results |
 | `/payback:delegate <task>` | Splits a big task and hands the simple parts to subagents on Haiku and Sonnet |
 
-It needs Python 3.9 or later and no other packages.
+It needs Python 3.10 or later and no other packages.
 
 ## Why the report shows limits
 
