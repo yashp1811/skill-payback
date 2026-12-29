@@ -1,0 +1,146 @@
+[
+  {
+    "spread": 0.2,
+    "runs": 3,
+    "+0%": {
+      "says_saves": 0.0195,
+      "says_costs_more": 0.0235,
+      "interval_contains_truth": 0.957
+    },
+    "-10%": {
+      "says_saves": 0.1245,
+      "says_costs_more": 0.001,
+      "interval_contains_truth": 0.9565
+    },
+    "-20%": {
+      "says_saves": 0.4255,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9535
+    },
+    "-40%": {
+      "says_saves": 0.962,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9605
+    }
+  },
+  {
+    "spread": 0.2,
+    "runs": 5,
+    "+0%": {
+      "says_saves": 0.0265,
+      "says_costs_more": 0.03,
+      "interval_contains_truth": 0.9435
+    },
+    "-10%": {
+      "says_saves": 0.222,
+      "says_costs_more": 0.0005,
+      "interval_contains_truth": 0.946
+    },
+    "-20%": {
+      "says_saves": 0.758,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9555
+    },
+    "-40%": {
+      "says_saves": 1.0,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9505
+    }
+  },
+  {
+    "spread": 0.2,
+    "runs": 10,
+    "+0%": {
+      "says_saves": 0.0255,
+      "says_costs_more": 0.021,
+      "interval_contains_truth": 0.9535
+    },
+    "-10%": {
+      "says_saves": 0.453,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.952
+    },
+    "-20%": {
+      "says_saves": 0.971,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9515
+    },
+    "-40%": {
+      "says_saves": 1.0,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9535
+    }
+  },
+  {
+    "spread": 0.4,
+    "runs": 3,
+    "+0%": {
+      "says_saves": 0.026,
+      "says_costs_more": 0.019,
+      "interval_contains_truth": 0.955
+    },
+    "-10%": {
+      "says_saves": 0.0535,
+      "says_costs_more": 0.0055,
+      "interval_contains_truth": 0.9655
+    },
+    "-20%": {
+      "says_saves": 0.138,
+      "says_costs_more": 0.001,
+      "interval_contains_truth": 0.953
+    },
+    "-40%": {
+      "says_saves": 0.522,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.957
+    }
+  },
+  {
+    "spread": 0.4,
+    "runs": 5,
+    "+0%": {
+      "says_saves": 0.029,
+      "says_costs_more": 0.0285,
+      "interval_contains_truth": 0.9425
+    },
+    "-10%": {
+      "says_saves": 0.092,
+      "says_costs_more": 0.005,
+      "interval_contains_truth": 0.9545
+    },
+    "-20%": {
+      "says_saves": 0.2445,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9525
+    },
+    "-40%": {
+      "says_saves": 0.836,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9555
+    }
+  },
+  {
+    "spread": 0.4,
+    "runs": 10,
+    "+0%": {
+      "says_saves": 0.032,
+      "says_costs_more": 0.023,
+      "interval_contains_truth": 0.945
+    },
+    "-10%": {
+      "says_saves": 0.1595,
+      "says_costs_more": 0.002,
+      "interval_contains_truth": 0.9545
+    },
+    "-20%": {
+      "says_saves": 0.4805,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9435
+    },
+    "-40%": {
+      "says_saves": 0.987,
+      "says_costs_more": 0.0,
+      "interval_contains_truth": 0.9455
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "payback",
+  "version": "0.1.0",
+  "description": "See where your Claude Code money goes, and test whether a skill really saves any of it",
+  "author": { "name": "Yash Patil", "url": "https://github.com/yashp1811" },
+  "homepage": "https://github.com/yashp1811/skill-payback",
+  "repository": "https://github.com/yashp1811/skill-payback",
+  "license": "MIT",
+  "keywords": ["cost", "tokens", "usage", "benchmark", "subagents"]
+}

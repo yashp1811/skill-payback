@@ -1,0 +1,12 @@
+{
+  "name": "skill-payback",
+  "description": "Measure and cut Claude Code costs",
+  "owner": { "name": "Yash Patil" },
+  "plugins": [
+    {
+      "name": "payback",
+      "source": "./plugins/payback",
+      "description": "See where your Claude Code money goes, and test whether a skill really saves any of it"
+    }
+  ]
+}
