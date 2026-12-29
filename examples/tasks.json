@@ -4,22 +4,22 @@
       "name": "fix-discount-bug",
       "prompt": "Some tests in this project fail. Find the bug and fix the code. Do not change the tests.",
       "files": "fixtures/discount-bug",
-      "check": "python3 check.py",
+      "check": "{python} {tasks}/checks/cart.py",
       "allow": ["Read", "Edit", "Glob", "Grep"]
     },
     {
       "name": "write-slugify",
       "prompt": "Implement slugify in slugify.py so that it does what its docstring says.",
       "files": "fixtures/slugify",
-      "check": "python3 -m unittest -q",
+      "check": "{python} {tasks}/checks/slug.py",
       "allow": ["Read", "Edit", "Glob", "Grep"]
     },
     {
-      "name": "explain-pricing",
-      "prompt": "Explain what total() in shop/cart.py does and in which order it applies the discount and the shipping fee. Write the explanation to EXPLAIN.md.",
+      "name": "answer-question",
+      "prompt": "A customer buys one item for 80. What does total() in shop/cart.py return, and why? Explain each step, including discount and shipping. Do not change any files.",
       "files": "fixtures/discount-bug",
-      "check": "python3 -c \"t = open('EXPLAIN.md').read().lower(); assert 'discount' in t and 'shipping' in t\"",
-      "allow": ["Read", "Write", "Glob", "Grep"]
+      "check": "{python} {tasks}/checks/question.py",
+      "allow": ["Read", "Glob", "Grep"]
     }
   ]
 }

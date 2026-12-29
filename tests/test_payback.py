@@ -200,11 +200,32 @@ class ExperimentTest(unittest.TestCase):
             with self.assertRaises(SetupError):
                 experiment.load_tasks(tasks)
 
-    def test_example_tasks_load_and_their_checks_fail_before_the_work_is_done(self):
-        for task in experiment.load_tasks(ROOT / "examples/tasks.json"):
-            work = self.folder / task.name
+    def test_example_checks_tell_done_from_not_done(self):
+        tasks = {t.name: t for t in experiment.load_tasks(ROOT / "examples/tasks.json")}
+        for name, task in tasks.items():
+            work = self.folder / "work"
             experiment.prepare(work, task, None)
-            self.assertFalse(experiment.check_result(task, work), task.name)
+            self.assertFalse(experiment.check_result(task, work, "I looked at it."), name)
+
+            if name == "fix-discount-bug":
+                code = work / "shop/discounts.py"
+                code.write_text(code.read_text().replace("in TIERS:", "in reversed(TIERS):"))
+            elif name == "write-slugify":
+                (work / "slugify.py").write_text(SLUGIFY)
+            self.assertTrue(experiment.check_result(task, work, "It returns 76.0. Shipping is free."), name)
+
+
+SLUGIFY = """
+import re, unicodedata
+
+def slugify(title, max_length=60):
+    text = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+    slug = re.sub("[^a-z0-9]+", "-", text).strip("-")
+    if len(slug) > max_length:
+        cut = slug[: max_length + 1]
+        slug = cut.rsplit("-", 1)[0] if "-" in cut else slug[:max_length]
+    return slug or "untitled"
+"""
 
 
 class CommandLineTest(unittest.TestCase):

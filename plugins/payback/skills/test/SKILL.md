@@ -23,13 +23,13 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/run.py" test --skill PATH --tasks tasks.j
       "name": "fix-bug",
       "prompt": "The tests in this project fail. Fix the code, not the tests.",
       "files": "path/to/a/small/project",
-      "check": "python3 -m unittest -q",
+      "check": "{python} -m unittest -q",
       "allow": ["Read", "Edit", "Glob", "Grep"]
     }
   ]
 }
 ```
 
-`files` is copied to a temporary folder for every run, so the original never changes. The path is relative to `tasks.json`.
+`files` is copied to a temporary folder for every run, so the original never changes. The path is relative to `tasks.json`. In a check, `{python}` is the current Python and `{tasks}` is the folder of `tasks.json`. For questions, check the reply, which is saved in the file named by the `PAYBACK_REPLY` environment variable.
 
 5. **Report the verdict exactly as printed,** including the interval and the checks. If it says "No clear difference", do not call the skill a saving, even if the average is lower. If it passed fewer checks, say that first.

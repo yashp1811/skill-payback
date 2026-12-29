@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 import random
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from dataclasses import asdict, dataclass
@@ -65,11 +67,21 @@ def load_tasks(path):
         if files and not files.is_dir():
             raise SetupError(f"Task {entry['name']!r}: folder not found: {files}")
         tasks.append(
-            Task(entry["name"], entry["prompt"], files, entry.get("check"), entry.get("allow", DEFAULT_TOOLS))
+            Task(
+                entry["name"], entry["prompt"], files,
+                _fill_in(entry.get("check"), path.parent), entry.get("allow", DEFAULT_TOOLS),
+            )
         )
     if not tasks or len({t.name for t in tasks}) != len(tasks):
         raise SetupError("Tasks need unique names, and there must be at least one")
     return tasks
+
+
+def _fill_in(check, folder):
+    """Replace {python} and {tasks}, so checks work the same on every system."""
+    if not check:
+        return None
+    return check.replace("{python}", f'"{sys.executable}"').replace("{tasks}", folder.as_posix())
 
 
 def load_candidate(kind, path, invoke=""):
@@ -128,11 +140,17 @@ def call_claude(args, prompt, folder, timeout):
         raise RuntimeError(detail or f"claude exited with code {done.returncode}") from None
 
 
-def check_result(task, folder, timeout=120):
+def check_result(task, folder, reply="", timeout=120):
+    """Run the check in the working folder. PAYBACK_REPLY names a file with Claude's reply."""
     if not task.check:
         return None
+    reply_file = folder.parent / "reply.txt"
+    reply_file.write_text(reply, "utf-8")
+    environment = {**os.environ, "PAYBACK_REPLY": str(reply_file)}
     try:
-        done = subprocess.run(task.check, shell=True, cwd=folder, capture_output=True, timeout=timeout)
+        done = subprocess.run(
+            task.check, shell=True, cwd=folder, env=environment, capture_output=True, timeout=timeout
+        )
     except subprocess.TimeoutExpired:
         return False
     return done.returncode == 0
@@ -162,15 +180,16 @@ class Experiment:
         reply = call_claude(args, prompt, folder, self.timeout)
         cost = float(reply.get("total_cost_usd") or 0)
         self.spent += cost
-        error = str(reply.get("result") or reply.get("subtype"))[:200] if reply.get("is_error") else None
-        return cost, int(reply.get("num_turns") or 0), time.monotonic() - started, error
+        text = "\n\n".join([*(reply.get("earlier_results") or []), str(reply.get("result") or "")])
+        error = (text.strip() or str(reply.get("subtype")))[:200] if reply.get("is_error") else None
+        return cost, int(reply.get("num_turns") or 0), time.monotonic() - started, text, error
 
     def _warm_up(self, folder):
         """One small uncounted call per setup, so neither pays to fill the prompt cache."""
         for candidate in (None, self.candidate):
             prepare(folder, None, candidate)
             plain = candidate and Candidate(candidate.kind, candidate.path)
-            _, _, _, error = self._once(folder, "Reply with OK.", DEFAULT_TOOLS, plain)
+            *_, error = self._once(folder, "Reply with OK.", DEFAULT_TOOLS, plain)
             if error:
                 raise SetupError(f"Claude Code could not run: {error}")
 
@@ -186,10 +205,12 @@ class Experiment:
                 candidate = self.candidate if setup == "with" else None
                 prepare(folder, task, candidate)
                 try:
-                    cost, turns, seconds, error = self._once(folder, task.prompt, task.allow, candidate)
+                    cost, turns, seconds, reply, error = self._once(
+                        folder, task.prompt, task.allow, candidate
+                    )
                 except (RuntimeError, subprocess.TimeoutExpired) as problem:
-                    cost, turns, seconds, error = 0.0, 0, 0.0, str(problem)[:200]
-                passed = None if error else check_result(task, folder)
+                    cost, turns, seconds, reply, error = 0.0, 0, 0.0, "", str(problem)[:200]
+                passed = None if error else check_result(task, folder, reply)
                 self.results.append(Run(task.name, setup, cost, passed, turns, seconds, error))
                 state = "error" if error else {True: "passed", False: "failed check", None: "done"}[passed]
                 self.log(f"[{number}/{total}] {task.name}, {setup}: ${cost:.4f}, {state}")

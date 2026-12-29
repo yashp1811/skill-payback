@@ -1,4 +1,9 @@
-"""Independent check, so that editing the tests does not count as a fix."""
+"""Kept apart from the project, so that editing the tests does not count as a fix."""
+import os
+import sys
+
+sys.path.insert(0, os.getcwd())
+
 from shop.cart import total
 
 assert total([]) == 0

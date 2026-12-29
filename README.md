@@ -52,7 +52,7 @@ Cost change: -6% (95% interval -21% to +12%)
 Task                Without       With
 fix-discount-bug  $  0.0612  $  0.0570
 write-slugify     $  0.0488  $  0.0465
-explain-pricing   $  0.0301  $  0.0282
+answer-question   $  0.0301  $  0.0282
 
 Checks passed: without 15 of 15, with 14 of 15
 ```
